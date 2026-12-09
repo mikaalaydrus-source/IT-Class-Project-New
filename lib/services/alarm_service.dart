@@ -148,7 +148,7 @@ class AlarmService extends ChangeNotifier {
     }
   }
 
-  void _onRingingChanged(plugin.AlarmSet alarmSet) {
+  void _onRingingChanged(dynamic alarmSet) {
     if (alarmSet.alarms.isEmpty) {
       if (ringingAlarm != null) {
         ringingAlarm = null;
