@@ -196,7 +196,7 @@ class _AlarmsScreenState extends State<AlarmsScreen> {
           Expanded(
             child: Text(
               blocked
-                  ? 'Notifications are blocked. Allow them for this app in your phone's Settings.'
+                  ? 'Notifications are blocked. Allow them for this app in Settings on your phone.'
                   : 'Turn on notifications so alarms can alert you.',
               style: TextStyle(color: scheme.onTertiaryContainer),
             ),
