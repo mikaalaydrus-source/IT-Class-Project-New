@@ -1,0 +1,42 @@
+name: Build APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - name: Create the Android project files
+        run: |
+          mkdir -p /tmp/keep
+          cp -r lib assets pubspec.yaml /tmp/keep/
+          flutter create --platforms=android --org com.scheduler --project-name scheduler_app .
+          rm -rf lib assets pubspec.yaml
+          cp -r /tmp/keep/lib /tmp/keep/assets /tmp/keep/pubspec.yaml .
+
+      - name: Set up alarm permissions and minimum Android version
+        run: python3 tool/patch_android.py
+
+      - run: flutter pub get
+
+      - run: flutter build apk --release
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: scheduler-apk
+          path: build/app/outputs/flutter-apk/app-release.apk
