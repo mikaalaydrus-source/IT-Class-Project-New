@@ -1,0 +1,13 @@
+# Codemagic reads this file from the root of your repository.
+workflows:
+  android-apk:
+    name: Android APK
+    instance_type: mac_mini_m2   # the machine type that has free monthly minutes
+    max_build_duration: 30
+    environment:
+      flutter: stable
+    scripts:
+      - name: Build the APK
+        script: bash tool/build_android.sh
+    artifacts:
+      - build/app/outputs/flutter-apk/app-release.apk
